@@ -670,12 +670,14 @@
 
   <script>
     // ==========================================
-    // CONTROLE DE MÚSICA DO YOUTUBE
+    // CONTROLE DE MÚSICA DO YOUTUBE (FADE & VOLUME)
     // ==========================================
     let playerInstrumental;
     let playerVocal;
     let apiPronta = false;
     let somLiberado = false;
+    
+    const VOLUME_DESEJADO = 50; // Altere de 0 a 100 se quiser mais alto ou mais baixo
 
     function onYouTubeIframeAPIReady() {
       // 1. Player do Instrumental (Link 1: JwHRBRn-WNI)
@@ -683,7 +685,12 @@
         height: '0',
         width: '0',
         videoId: 'JwHRBRn-WNI',
-        playerVars: { 'autoplay': 0, 'loop': 1, 'playlist': 'JwHRBRn-WNI' }
+        playerVars: { 'autoplay': 0, 'loop': 1, 'playlist': 'JwHRBRn-WNI' },
+        events: {
+          'onReady': (event) => {
+            event.target.setVolume(0); // Começa mudo para fazer o fade in
+          }
+        }
       });
 
       // 2. Player da Música Vocal (Link 2: 66A_3uwuZ_I)
@@ -691,18 +698,72 @@
         height: '0',
         width: '0',
         videoId: '66A_3uwuZ_I',
-        playerVars: { 'autoplay': 0 }
+        playerVars: { 'autoplay': 0 },
+        events: {
+          'onReady': (event) => {
+            event.target.setVolume(0); // Começa mudo para o fade in do final
+          }
+        }
       });
 
       apiPronta = true;
     }
 
-    // Primeiro clique na página libera o som e começa o instrumental
+    // Função utilitária para fazer Fade In Gradual de Volume
+    function fadeInVolume(player, targetVolume, durationMs) {
+      if (!player || typeof player.setVolume !== 'function') return;
+      let vol = 0;
+      player.setVolume(vol);
+      const steps = 20;
+      const increment = targetVolume / steps;
+      const intervalTime = durationMs / steps;
+
+      const fadeInterval = setInterval(() => {
+        vol += increment;
+        if (vol >= targetVolume) {
+          vol = targetVolume;
+          clearInterval(fadeInterval);
+        }
+        if (typeof player.setVolume === 'function') {
+          player.setVolume(Math.round(vol));
+        }
+      }, intervalTime);
+    }
+
+    // Função utilitária para fazer Fade Out Gradual de Volume
+    function fadeOutVolume(player, durationMs, onComplete) {
+      if (!player || typeof player.getVolume !== 'function') {
+        if (onComplete) onComplete();
+        return;
+      }
+      let vol = player.getVolume();
+      const steps = 20;
+      const decrement = vol / steps;
+      const intervalTime = durationMs / steps;
+
+      const fadeInterval = setInterval(() => {
+        vol -= decrement;
+        if (vol <= 0) {
+          vol = 0;
+          clearInterval(fadeInterval);
+          if (typeof player.stopVideo === 'function') {
+            player.stopVideo();
+          }
+          if (onComplete) onComplete();
+        }
+        if (typeof player.setVolume === 'function') {
+          player.setVolume(Math.round(vol));
+        }
+      }, intervalTime);
+    }
+
+    // Primeiro clique na página libera o som, inicia o instrumental e faz o Fade In
     document.addEventListener('click', function() {
       if (!somLiberado && apiPronta) {
         somLiberado = true;
         if (playerInstrumental && typeof playerInstrumental.playVideo === 'function') {
           playerInstrumental.playVideo();
+          fadeInVolume(playerInstrumental, VOLUME_DESEJADO, 2000); // Sobe o som suavemente em 2 segundos
         }
       }
     }, { once: true });
@@ -711,29 +772,34 @@
     // ==========================================
     // LÓGICA DOS TRECHOS DO YOUTUBE (APÓS O CLIQUE EM SIM!)
     // ==========================================
-    function tocarTrechoVocalEmLoop() {
+    function tocarTrechoVocalEmLoopSuave() {
       if (!playerVocal) return;
 
-      // 1. Toca do 1:09 (69 seg) até 1:40 (100 seg)
-      playerVocal.seekTo(69, true);
-      playerVocal.playVideo();
+      // Faz fade out no instrumental e depois inicia o vocal
+      fadeOutVolume(playerInstrumental, 1500, () => {
+        // 1. Toca do 1:09 (69 seg) até 1:40 (100 seg)
+        playerVocal.setVolume(0);
+        playerVocal.seekTo(69, true);
+        playerVocal.playVideo();
+        fadeInVolume(playerVocal, VOLUME_DESEJADO, 1500); // Fade in suave no vocal
 
-      // Quando chegar nos 1:40, muda para o refrão (2:22 = 142 seg)
-      const checarTempo = setInterval(() => {
-        if (playerVocal && typeof playerVocal.getCurrentTime === 'function') {
-          let tempoAtual = playerVocal.getCurrentTime();
+        // Quando chegar nos 1:40, muda para o refrão (2:22 = 142 seg) com transição suave
+        const checarTempo = setInterval(() => {
+          if (playerVocal && typeof playerVocal.getCurrentTime === 'function') {
+            let tempoAtual = playerVocal.getCurrentTime();
 
-          // Se passou dos 1:40 (100s), pula direto para o refrão (2:22)
-          if (tempoAtual >= 100 && tempoAtual < 142) {
-            playerVocal.seekTo(142, true);
+            // Se passou dos 1:40 (100s), pula direto para o refrão (2:22)
+            if (tempoAtual >= 100 && tempoAtual < 142) {
+              playerVocal.seekTo(142, true);
+            }
+
+            // Se passou do fim do refrão (2:32 = 152 seg), volta para o início do refrão (2:22) para fazer o loop perfeito
+            if (tempoAtual >= 152) {
+              playerVocal.seekTo(142, true);
+            }
           }
-
-          // Se passou do fim do refrão (2:32 = 152 seg), volta para o início do refrão (2:22) para fazer o loop perfeito
-          if (tempoAtual >= 152) {
-            playerVocal.seekTo(142, true);
-          }
-        }
-      }, 500);
+        }, 500);
+      });
     }
 
 
@@ -1105,15 +1171,12 @@
     let DATA_INICIO_NAMORO = new Date();
     let animacaoSucessoAtiva = false;
 
-    // Transição exata de áudio no momento em que ela clica em "SIM!"
+    // Transição suave de áudio no momento em que ela clica em "SIM!"
     document.getElementById('btn-sim').addEventListener('click', () => {
       DATA_INICIO_NAMORO = new Date();
       
-      // Para o instrumental e começa a tocar o segundo link do YouTube nos trechos especificados
-      if (playerInstrumental && typeof playerInstrumental.stopVideo === 'function') {
-        playerInstrumental.stopVideo();
-      }
-      tocarTrechoVocalEmLoop();
+      // Executa o fade out do instrumental e inicia a música vocal de forma suave
+      tocarTrechoVocalEmLoopSuave();
 
       document.getElementById('card-pedido').classList.add('oculto');
       document.getElementById('card-sucesso').classList.remove('oculto');

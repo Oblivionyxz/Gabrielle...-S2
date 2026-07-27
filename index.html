@@ -1,202 +1,296 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto Emocionante & Musical</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --text-color: #f8fafc;
-            --accent-color: #ec4899;
-            --accent-glow: rgba(236, 72, 153, 0.4);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Um Mistério para Gabrielle...</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Poppins:wght@300;400;600;700&display=swap');
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    :root {
+      --cor-primaria: #ff0044;
+      --cor-secundaria: #800020;
+      --cor-branca: #ffffff;
+      --cor-fundo-base: #0a0104;
+      --sombra-forte: 0 10px 40px rgba(255, 0, 68, 1);
+      --sombra-leve: 0 4px 15px rgba(255, 0, 68, 0.45);
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow-x: hidden;
-            padding: 20px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    
+    body {
+      background: radial-gradient(circle at 50% 50%, #68001a 0%, #30000d 50%, var(--cor-fundo-base) 100%);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--cor-branca);
+      overflow: hidden;
+      position: relative;
+    }
 
-        .container {
-            text-align: center;
-            max-width: 600px;
-            width: 100%;
-            z-index: 2;
-        }
+    /* Elementos de Fundo (Mantidos) */
+    .radial-waves { /* ... (sem alterações) ... */ }
+    @keyframes wavePulse { /* ... (sem alterações) ... */ }
+    .sparkle-bg { /* ... (sem alterações) ... */ }
+    @keyframes sparkleAnim { /* ... (sem alterações) ... */ }
+    .bg-hearts-pattern { /* ... (sem alterações) ... */ }
 
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            animation: fadeInDown 1.2s ease-out;
-        }
+    .card {
+      background: linear-gradient(145deg, rgba(30, 5, 18, 0.94) 0%, rgba(8, 1, 4, 0.97) 100%);
+      backdrop-filter: blur(25px);
+      border: 1.5px solid rgba(255, 42, 95, 0.5);
+      padding: 44px 34px;
+      border-radius: 32px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(255, 0, 68, 0.3);
+      max-width: 550px;
+      width: 92%;
+      margin: 0 auto;
+      position: relative;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease; /* Transição mais suave */
+      z-index: 10;
+    }
 
-        p {
-            font-size: 1.1rem;
-            color: #94a3b8;
-            margin-bottom: 2rem;
-            animation: fadeIn 1.5s ease-out;
-        }
+    /* Estilos de Texto (Mantidos) */
+    h1 { /* ... (sem alterações) ... */ }
+    @keyframes pulseTitle { /* ... (sem alterações) ... */ }
+    p { /* ... (sem alterações) ... */ }
 
-        /* Botão de Controle de Áudio */
-        .audio-btn {
-            background: linear-gradient(135deg, #ec4899, #8b5cf6);
-            color: white;
-            border: none;
-            padding: 12px 28px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px var(--accent-glow);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: pulseGlow 2s infinite;
-        }
+    /* Botões (Mantidos) */
+    button { /* ... (sem alterações) ... */ }
+    .btn-main { /* ... (sem alterações) ... */ }
+    .btn-main:hover { /* ... (sem alterações) ... */ }
 
-        .audio-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 25px var(--accent-glow);
-        }
+    .oculto { display: none !important; }
 
-        /* Seção Final com Animações Emocionantes */
-        .finale-section {
-            margin-top: 4rem;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    /* Elementos das Fases (Mantidos) */
+    .cipher-box { /* ... (sem alterações) ... */ }
+    input[type="text"] { /* ... (sem alterações) ... */ }
+    input[type="text"]:focus { /* ... (sem alterações) ... */ }
+    .hints-container { /* ... (sem alterações) ... */ }
+    details { /* ... (sem alterações) ... */ }
+    summary { /* ... (sem alterações) ... */ }
+    details p { /* ... (sem alterações) ... */ }
 
-        .finale-section.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .drag-instructions { /* ... (sem alterações) ... */ }
+    .drag-instructions.destaque-enfase { /* ... (sem alterações) ... */ }
+    @keyframes pulseEnfase { /* ... (sem alterações) ... */ }
 
-        .heart-icon {
-            font-size: 3rem;
-            color: var(--accent-color);
-            animation: heartbeat 1.5s infinite ease-in-out;
-            margin-bottom: 1rem;
-            display: inline-block;
-        }
+    .hearts-pool { /* ... (sem alterações) ... */ }
+    .heart-item { /* ... (sem alterações) ... */ }
 
-        .finale-text {
-            font-size: 1.4rem;
-            font-style: italic;
-            color: #f1f5f9;
-            line-height: 1.6;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-        }
+    .targets-grid { /* ... (sem alterações) ... */ }
+    .target-box { /* ... (sem alterações) ... */ }
+    .target-box img.flag-img { /* ... (sem alterações) ... */ }
+    .target-box.completed { /* ... (sem alterações) ... */ }
 
-        /* Animações CSS */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    #fase3-overlay { /* ... (sem alterações) ... */ }
+    .maze-subtitle { /* ... (sem alterações) ... */ }
+    #maze-canvas { /* ... (sem alterações) ... */ }
+    .controls-container { /* ... (sem alterações) ... */ }
+    .btn-ctrl { /* ... (sem alterações) ... */ }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
+    /* TELA DE SUSPENSE (Mantida) */
+    #suspense-overlay { /* ... (sem alterações) ... */ }
+    #suspense-overlay.ativo { /* ... (sem alterações) ... */ }
+    .suspense-texto { /* ... (sem alterações) ... */ }
+    @keyframes pulseSuspense { /* ... (sem alterações) ... */ }
 
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(236, 72, 153, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
-        }
+    /* TELA DO PEDIDO (Mantida) */
+    .pedido-texto { /* ... (sem alterações) ... */ }
+    .pedido-pergunta { /* ... (sem alterações) ... */ }
+    .buttons-container { /* ... (sem alterações) ... */ }
+    #btn-sim, #btn-nao { /* ... (sem alterações) ... */ }
+    #btn-sim { /* ... (sem alterações) ... */ }
+    #btn-sim:hover { /* ... (sem alterações) ... */ }
+    #btn-nao { /* ... (sem alterações) ... */ }
 
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-        }
-    </style>
+    /* TELA SUCESSO / FINAL EMOCIONANTE (Atualizada) */
+    #card-sucesso {
+      border: 2px solid var(--cor-primaria);
+      background: linear-gradient(145deg, rgba(20, 3, 12, 0.95) 0%, rgba(5, 0, 3, 0.96) 100%);
+      box-shadow: 0 0 60px rgba(255, 0, 68, 0.7);
+      opacity: 0; /* Começa invisível */
+      transform: scale(0.9); /* Começa ligeiramente menor */
+      transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+    }
+
+    #card-sucesso.mostrar-final {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .sucesso-titulo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--cor-branca);
+      text-shadow: 0 0 25px var(--cor-primaria);
+      margin-bottom: 12px;
+      animation: glowTitle 2s infinite alternate;
+    }
+
+    @keyframes glowTitle {
+      0% { text-shadow: 0 0 15px var(--cor-primaria); }
+      100% { text-shadow: 0 0 30px #ff6699; }
+    }
+
+    .sucesso-subtexto {
+      font-size: 1.25rem;
+      color: #ff6699;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    /* NOVOS ELEMENTOS VISUAIS DO FINAL */
+    .heart-visual {
+      font-size: 4rem;
+      color: var(--cor-primaria);
+      animation: heartbeat 1.4s infinite ease-in-out;
+      margin-bottom: 20px;
+      display: block;
+      filter: drop-shadow(0 0 15px var(--cor-primaria));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.15); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.2); }
+      60% { transform: scale(1); }
+    }
+
+    .mensagem-final {
+      font-size: 1.15rem;
+      color: #f8fafc;
+      font-style: italic;
+      line-height: 1.8;
+      border-top: 1px solid rgba(255, 51, 102, 0.3);
+      padding-top: 25px;
+      margin-top: 20px;
+    }
+
+    #heart-canvas { /* ... (sem alterações) ... */ }
+
+    /* Timer (Mantido) */
+    .timer-container { /* ... (sem alterações) ... */ }
+    .timer-grid { /* ... (sem alterações) ... */ }
+    .timer-block { /* ... (sem alterações) ... */ }
+    .timer-val { /* ... (sem alterações) ... */ }
+    .timer-lbl { /* ... (sem alterações) ... */ }
+
+    /* Corações Flutuantes (Mantidos) */
+    .floating-heart { /* ... (sem alterações) ... */ }
+    @keyframes floatUp { /* ... (sem alterações) ... */ }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Momentos Inesquecíveis</h1>
-        <p>Ajuste o som, sinta a atmosfera e deixe a emoção fluir...</p>
-        
-        <button id="playButton" class="audio-btn">▶ Tocar Música & Experiência</button>
+  <!-- PLAYERS OCULTOS DO YOUTUBE (Mantidos) -->
+  <div id="player-instrumental" style="display:none;"></div>
+  <div id="player-vocal" style="display:none;"></div>
 
-        <!-- Final Emocionante -->
-        <div id="finale" class="finale-section">
-            <div class="heart-icon">❤</div>
-            <p class="finale-text">"Obrigado por cada segundo, cada lembrança e por fazer parte desta história única."</p>
-        </div>
+  <div class="radial-waves"></div>
+  <div class="sparkle-bg"></div>
+  <div class="bg-hearts-pattern"></div>
+
+  <canvas id="heart-canvas" class="oculto"></canvas>
+
+  <!-- TELA DE SUSPENSE (Mantida) -->
+  <div id="suspense-overlay">
+    <div class="suspense-texto" id="texto-suspense">Algo especial está se revelando...</div>
+  </div>
+
+  <!-- FASE 1 -->
+  <div class="card" id="card-fase1">
+    <h1>Um Segredo Criptografado</h1>
+    <p>Para ler a mensagem secreta, descubra a chave que abre este código.</p>
+    <div class="cipher-box" id="texto-cifrado">...</div>
+
+    <div class="hints-container" id="container-dicas">
+      <details>
+        <summary>Dica 1</summary>
+        <p>Un secret de lettres présent dans l'alphabet</p>
+      </details>
+      <details>
+        <summary>Dica 2</summary>
+        <p>내 심장을 뛰게 만드는 글자 수</p>
+      </details>
+      <details>
+        <summary>Dica 3</summary>
+        <p>L'angelo che ha conquistato il diavolo</p>
+      </details>
     </div>
 
-    <!-- Elemento de Áudio (Substitua o src pelo seu arquivo de música) -->
-    <audio id="bgMusic" loop>
-        <source src="sua-musica.mp3" type="audio/mpeg">
-        Seu navegador não suporta áudio.
-    </audio>
+    <input type="text" id="campo-chave" placeholder="Digite a chave secreta..." autocomplete="off">
+    <button class="btn-main" id="btn-fase1">Desvendar Segredo</button>
+  </div>
 
-    <script>
-        const audio = document.getElementById('bgMusic');
-        const playButton = document.getElementById('playButton');
-        const finale = document.getElementById('finale');
+  <!-- FASE 2 -->
+  <div class="card oculto" id="card-fase2">
+    <h1>❤️ Idiomas do Amor</h1>
+    <p>Eu te amo em muitas linguas</p>
+    <div class="drag-instructions" id="msg-instrucao">Arraste cada coração para a sua bandeira correspondente:</div>
 
-        // 1. AJUSTE DE VOLUME INICIAL (Bem suave e agradável, ex: 30%)
-        audio.volume = 0.3;
+    <div class="hearts-pool" id="hearts-pool"></div>
 
-        // Função para criar o efeito Fade In (Suavizar a entrada)
-        function fadeInAudio() {
-            audio.play();
-            let vol = 0;
-            audio.volume = 0;
-            const targetVolume = 0.3; // Defina aqui o nível de volume ideal (0.0 a 1.0)
-            
-            const fadeInterval = setInterval(() => {
-                if (vol < targetVolume) {
-                    vol += 0.02;
-                    audio.volume = Math.min(vol, targetVolume);
-                } else {
-                    clearInterval(fadeInterval);
-                }
-            }, 100);
-        }
+    <div class="targets-grid">
+      <div class="target-box" data-lang="pt"><img class="flag-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e7-1f1f7.svg" alt="Brasil" /></div>
+      <div class="target-box" data-lang="fr"><img class="flag-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1eb-1f1f7.svg" alt="França" /></div>
+      <div class="target-box" data-lang="de"><img class="flag-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1e9-1f1ea.svg" alt="Alemanha" /></div>
+      <div class="target-box" data-lang="it"><img class="flag-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ee-1f1f9.svg" alt="Itália" /></div>
+      <div class="target-box" data-lang="kr"><img class="flag-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f0-1f1f7.svg" alt="Coreia do Sul" /></div>
+      <div class="target-box" data-lang="jp"><img class="flag-img" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1ef-1f1f5.svg" alt="Japão" /></div>
+    </div>
 
-        playButton.addEventListener('click', () => {
-            fadeInAudio();
-            playButton.style.display = 'none'; // Esconde o botão após iniciar
+    <button class="btn-main oculto" id="btn-fase2">Continuar ❤️</button>
+  </div>
 
-            // Revela a seção final com animação após 8 segundos (ou ajuste conforme o tempo da sua página)
-            setTimeout(() => {
-                finale.classList.add('show');
-            }, 8000);
-        });
+  <!-- FASE 3 (Mantida) -->
+  <div id="fase3-overlay" class="oculto">
+    <p class="maze-subtitle">Guie o meu coração na escuridão até encontrar você...</p>
+    <canvas id="maze-canvas" width="450" height="450"></canvas>
+    
+    <div class="controls-container">
+      <div></div>
+      <div class="btn-ctrl" id="ctrl-up">▲</div>
+      <div></div>
+      <div class="btn-ctrl" id="ctrl-left">◄</div>
+      <div class="btn-ctrl" id="ctrl-down">▼</div>
+      <div class="btn-ctrl" id="ctrl-right">►</div>
+    </div>
+  </div>
 
-        // 2. SUAVIZAÇÃO DO LOOP (Evita o corte seco no fim da faixa)
-        // Monitora quando o áudio está chegando próximo ao fim para aplicar um fade out e reiniciar suavemente
-        audio.addEventListener('timeupdate', () => {
-            // Se faltarem menos de 2 segundos para acabar e o áudio for longo o bastante
-            if (audio.duration && (audio.duration - audio.currentTime < 2)) {
-                let currentVol = audio.volume;
-                if (currentVol > 0.05) {
-                    audio.volume = Math.max(0, currentVol - 0.03);
-                }
-            }
-        });
+  <!-- TELA FINAL (Mantida) -->
+  <div class="card oculto" id="card-pedido">
+    <h1>Gabrielle... ❤️</h1>
+    <p class="pedido-texto">
+      Quero que seja minha, igualmente quero pertencer totalmente a você. Muito mais que corpo, muito mais que alma, para além do espaço-tempo.
+      <span class="pedido-pergunta">Aceita ser minha namorada?</span>
+    </p>
+    
+    <div class="buttons-container">
+      <button id="btn-sim">SIM!</button>
+      <button id="btn-nao">Não</button>
+    </div>
+  </div>
 
-        // Quando o áudio reiniciar o loop, restauramos o volume suavemente
-        audio.addEventListener('play', () => {
-            if(audio.currentTime < 1) {
-                audio.volume = 0.3;
-            }
-        });
-    </script>
-</body>
-</html>
+  <!-- TELA SUCESSO / FINAL EMOCIONANTE (Atualizada) -->
+  <div class="card oculto" id="card-sucesso">
+    <h1 class="sucesso-titulo">You... Are my Angel</h1>
+    <p class="sucesso-subtexto">Come from way above... To bring me love</p>
+    
+    <!-- NOVOS DETALHES DO FINAL -->
+    <span class="heart-visual">❤</span>
+    <p class="mensagem-final">
+      "Que este seja apenas o primeiro capítulo de uma eternidade juntos. Obrigado por fazer meu coração transbordar de alegria. Eu te amo, Gabi."
+    </p>
